@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 5 — Happy Birthday Akhila 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+body{
+  min-height:100vh;
+  background:radial-gradient(ellipse at top,#1a0033,#0a0015,#000);
+  font-family:'Poppins',sans-serif;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* ── BACKGROUND PHOTOS ── */
+#bg-photos{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+  overflow:hidden;
+}
+
+.bg-photo{
+  position:absolute;
+  width:80px;
+  height:80px;
+  border-radius:6px;
+  border:2px solid rgba(255,150,220,0.2);
+  overflow:hidden;
+  opacity:0.12;
+  animation:photo-float 6s ease-in-out infinite alternate;
+  box-shadow:0 0 12px rgba(255,79,216,0.15);
+  background:rgba(255,150,220,0.05);
+}
+
+.bg-photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:blur(0.5px) saturate(0.8);
+}
+
+@keyframes photo-float{
+  0%{ transform:translateY(0); opacity:0.10; }
+  100%{ transform:translateY(-10px); opacity:0.18; }
+}
+
+/* ── STARFIELD ── */
+#stars{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+}
+
+.star{
+  position:absolute;
+  border-radius:50%;
+  background:#fff;
+  animation:twinkle var(--d) ease-in-out infinite alternate;
+}
+@keyframes twinkle{ from{opacity:0.1;} to{opacity:1;} }
+
+/* ── FIREWORKS LAYER ── */
+#fw-layer{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:5;
+  overflow:hidden;
+}
+
+.fw-particle{
+  position:absolute;
+  border-radius:50%;
+  animation:fw-fly var(--dur) ease-out forwards;
+  width:var(--s);
+  height:var(--s);
+  background:var(--c);
+  box-shadow:0 0 6px var(--c);
+}
+@keyframes fw-fly{
+  0%{ transform:translate(0,0) scale(1); opacity:1; }
+  100%{ transform:translate(var(--dx),var(--dy)) scale(0); opacity:0; }
+}
+
+.fw-star{
+  position:absolute;
+  font-size:1.5rem;
+  animation:fw-star-pop 0.9s ease forwards;
+}
+@keyframes fw-star-pop{
+  0%{ transform:scale(0) rotate(0deg); opacity:1; }
+  60%{ transform:scale(1.5) rotate(180deg); opacity:1; }
+  100%{ transform:scale(0) rotate(360deg); opacity:0; }
+}
+
+.float-heart{
+  position:absolute;
+  font-size:var(--fs);
+  animation:heart-up var(--dur) ease-out forwards;
+  bottom:-30px;
+}
+@keyframes heart-up{
+  0%{ transform:translateY(0); opacity:1; }
+  100%{ transform:translateY(-110vh); opacity:0; }
+}
+
+/* ── MAIN CONTENT ── */
+.main{
+  position:relative;
+  z-index:10;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:60px 20px 80px;
+  text-align:center;
+}
+
+/* ── TITLE ── */
+.birthday-title{
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(2.5rem,8vw,5.5rem);
+  color:#ff9de2;
+  text-shadow:0 0 40px #ff4fd8, 0 0 80px #ff4fd888;
+  animation:pulse-glow 2s ease-in-out infinite alternate;
+  margin-bottom:10px;
+}
+
+@keyframes pulse-glow{
+  0%{ text-shadow:0 0 30px #ff4fd8, 0 0 60px #ff4fd8aa; }
+  100%{ text-shadow:0 0 60px #ff4fd8, 0 0 120px #ff4fd8, 0 0 160px #ff4fd866; }
+}
+
+.birthday-sub{
+  font-size:1.2rem;
+  color:#ffe9ff;
+  margin-bottom:50px;
+  opacity:0.85;
+}
+
+/* ── CAKE ── */
+.cake-wrapper{
+  position:relative;
+  display:inline-block;
+  margin-bottom:50px;
+}
+
+.cake{
+  font-size:10rem;
+  line-height:1;
+  animation:cake-bounce 2s ease-in-out infinite;
+  display:block;
+  filter:drop-shadow(0 0 30px #ff4fd8) drop-shadow(0 0 60px #ff9de2aa);
+}
+
+@keyframes cake-bounce{
+  0%,100%{ transform:scale(1) rotate(-2deg); }
+  50%{ transform:scale(1.07) rotate(2deg); }
+}
+
+/* Candles above cake */
+.candles-row{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin-bottom:8px;
+}
+
+.candle-mini{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.flame-mini{
+  width:8px;
+  height:14px;
+  background:radial-gradient(ellipse,#fff,#ffcc00,#ff6600);
+  border-radius:50% 50% 30% 30%;
+  animation:flicker2 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes flicker2{
+  from{ transform:scale(1) rotate(-4deg); }
+  to{ transform:scale(1.1,1.2) rotate(4deg); }
+}
+
+.body-mini{
+  width:8px;
+  height:22px;
+  background:linear-gradient(180deg,#f5d4f5,#e8b4e8);
+  border-radius:2px;
+}
+
+/* ── BLOW CANDLES BUTTON ── */
+.blow-btn{
+  padding:14px 38px;
+  border:none;
+  border-radius:50px;
+  background:linear-gradient(135deg,#ff4fd8,#c71ba7);
+  color:#fff;
+  font-size:1rem;
+  font-family:'Poppins',sans-serif;
+  cursor:pointer;
+  box-shadow:0 0 25px #ff4fd8aa;
+  transition:0.3s;
+  margin-bottom:50px;
+  letter-spacing:1px;
+}
+
+.blow-btn:hover{ transform:scale(1.05); }
+
+/* ── VOICE MSG ── */
+.voice-section{
+  background:rgba(255,79,216,0.08);
+  border:1px solid rgba(255,79,216,0.2);
+  border-radius:20px;
+  padding:30px 40px;
+  margin-bottom:50px;
+  max-width:500px;
+  width:100%;
+}
+
+.voice-title{
+  font-family:'Dancing Script',cursive;
+  font-size:1.8rem;
+  color:#ff9de2;
+  margin-bottom:15px;
+}
+
+.voice-desc{
+  color:#ffe9ff;
+  font-size:0.95rem;
+  margin-bottom:20px;
+  opacity:0.85;
+}
+
+.voice-btn{
+  padding:14px 35px;
+  border:none;
+  border-radius:50px;
+  background:linear-gradient(135deg,#9b59b6,#6c3483);
+  color:#fff;
+  font-size:1rem;
+  cursor:pointer;
+  box-shadow:0 0 20px rgba(155,89,182,0.5);
+  transition:0.3s;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0 auto;
+}
+
+.voice-btn:hover{ transform:scale(1.05); }
+.voice-btn:disabled{ opacity:0.5; cursor:default; transform:none; }
+
+/* ── MULTILINGUAL WISHES ── */
+.wishes-section{
+  width:100%;
+  max-width:800px;
+  margin-bottom:60px;
+}
+
+.wishes-title{
+  font-family:'Cinzel Decorative',cursive;
+  font-size:1.3rem;
+  color:#ffd700;
+  text-shadow:0 0 20px #ffd700aa;
+  margin-bottom:30px;
+  letter-spacing:2px;
+}
+
+.wishes-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+}
+
+.wish-card{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,150,220,0.15);
+  border-radius:16px;
+  padding:20px 16px;
+  animation:wish-glow 3s ease-in-out infinite alternate;
+  transition:transform 0.3s;
+}
+
+.wish-card:hover{ transform:scale(1.04); }
+
+.wish-lang{
+  font-size:0.75rem;
+  color:#c084fc;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:8px;
+}
+
+.wish-text{
+  font-family:'Dancing Script',cursive;
+  font-size:1.3rem;
+  color:#ffd4f5;
+  line-height:1.4;
+}
+
+@keyframes wish-glow{
+  from{ box-shadow:0 0 10px rgba(255,79,216,0.1); }
+  to{ box-shadow:0 0 25px rgba(255,79,216,0.25), 0 0 50px rgba(155,89,182,0.1); }
+}
+
+/* ── FINAL MESSAGE ── */
+.final-msg{
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(1.8rem,5vw,3rem);
+  color:#ff9de2;
+  text-shadow:0 0 30px #ff4fd8;
+  max-width:700px;
+  line-height:1.5;
+  margin-bottom:20px;
+}
+
+.final-sub{
+  color:#ffe9ff;
+  font-size:1rem;
+  opacity:0.8;
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .cake{ font-size:7rem; }
+  .birthday-title{ font-size:2.5rem; }
+  .voice-section{ padding:25px 20px; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic">
+  <source src="../music/chapter5.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Birthday Voice Wish -->
+<audio id="voiceWish">
+  <source src="../voice/voice.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Background Photos -->
+<div id="bg-photos">
+  <div class="bg-photo" style="top:5%;left:2%;transform:rotate(-8deg);animation-delay:0s;"><img src="../photos/photo10.jpg" alt=""></div>
+  <div class="bg-photo" style="top:12%;right:3%;transform:rotate(6deg);animation-delay:1s;"><img src="../photos/photo1.jpg" alt=""></div>
+  <div class="bg-photo" style="top:35%;left:1%;transform:rotate(-5deg);animation-delay:2s;"><img src="../photos/photo2.jpg" alt=""></div>
+  <div class="bg-photo" style="top:55%;right:2%;transform:rotate(9deg);animation-delay:0.5s;"><img src="../photos/photo7.jpg" alt=""></div>
+  <div class="bg-photo" style="top:75%;left:3%;transform:rotate(4deg);animation-delay:1.5s;"><img src="../photos/5.jpg" alt=""></div>
+  <div class="bg-photo" style="top:80%;right:1%;transform:rotate(-7deg);animation-delay:2.5s;"><img src="../photos/photo5.jpg" alt=""></div>
+  <div class="bg-photo" style="top:25%;left:4%;transform:rotate(3deg);animation-delay:3s;"><img src="../photos/photo3.jpg" alt=""></div>
+  <div class="bg-photo" style="top:45%;right:3%;transform:rotate(-4deg);animation-delay:0.8s;"><img src="../photos/photo4.jpg" alt=""></div>
+</div>
+
+<!-- Stars -->
+<div id="stars"></div>
+
+<!-- Fireworks Layer -->
+<div id="fw-layer"></div>
+
+<!-- Main -->
+<div class="main">
+
+  <!-- Title -->
+  <div class="birthday-title">🎂 Happy Birthday Akhila! 🎂</div>
+  <div class="birthday-sub">Today the whole universe is celebrating you ✨</div>
+
+  <!-- Cake with candles -->
+  <div class="cake-wrapper">
+    <div class="candles-row" id="candles-row">
+      <div class="candle-mini"><div class="flame-mini"></div><div class="body-mini"></div></div>
+      <div class="candle-mini"><div class="flame-mini"></div><div class="body-mini"></div></div>
+      <div class="candle-mini"><div class="flame-mini"></div><div class="body-mini"></div></div>
+      <div class="candle-mini"><div class="flame-mini"></div><div class="body-mini"></div></div>
+      <div class="candle-mini"><div class="flame-mini"></div><div class="body-mini"></div></div>
+    </div>
+    <span class="cake">🎂</span>
+  </div>
+
+  <button class="blow-btn" id="blow-btn" onclick="blowCandles()">
+    🌬️ Blow the Candles & Make a Wish!
+  </button>
+
+  <!-- Voice Section -->
+  <div class="voice-section">
+    <div class="voice-title">🎙️ A Special Message for You</div>
+    <div class="voice-desc">Press play to hear a birthday wish made just for you 💕</div>
+    <button class="voice-btn" id="play-voice-btn" onclick="playVoice()">
+      ▶ Play Birthday Wish
+    </button>
+  </div>
+
+  <!-- Multilingual Wishes -->
+  <div class="wishes-section">
+    <div class="wishes-title">✨ Birthday Wishes Across Languages ✨</div>
+    <div class="wishes-grid">
+
+      <div class="wish-card">
+        <div class="wish-lang">English</div>
+        <div class="wish-text">Happy Birthday Akhila! 🎉</div>
+      </div>
+
+      <div class="wish-card">
+        <div class="wish-lang">Telugu</div>
+        <div class="wish-text">జన్మదిన శుభాకాంక్షలు అఖిల! 🌸</div>
+      </div>
+
+      <div class="wish-card">
+        <div class="wish-lang">Kannada</div>
+        <div class="wish-text">ಹುಟ್ಟುಹಬ್ಬದ ಶುಭಾಶಯಗಳು ಅಖಿಲಾ! 🌺</div>
+      </div>
+
+      <div class="wish-card">
+        <div class="wish-lang">Tamil</div>
+        <div class="wish-text">பிறந்தநாள் வாழ்த்துகள் அகிலா! 🌼</div>
+      </div>
+
+      <div class="wish-card">
+        <div class="wish-lang">Hindi</div>
+        <div class="wish-text">जन्मदिन मुबारक अखिला! 🎊</div>
+      </div>
+
+      <div class="wish-card">
+        <div class="wish-lang">Bengali</div>
+        <div class="wish-text">শুভ জন্মদিন অখিলা! 🎈</div>
+      </div>
+
+      <div class="wish-card">
+        <div class="wish-lang">Malayalam</div>
+        <div class="wish-text">ജന്മദിനാശംസകൾ അഖിലാ! 🌟</div>
+      </div>
+
+      <div class="wish-card">
+        <div class="wish-lang">Marathi</div>
+        <div class="wish-text">वाढदिवसाच्या शुभेच्छा अखिला! 🎀</div>
+      </div>
+
+      <div class="wish-card">
+        <div class="wish-lang">Gujarati</div>
+        <div class="wish-text">જન્મ દિવસની શુભેચ્છા અખિલા! 🌷</div>
+      </div>
+
+      <div class="wish-card">
+        <div class="wish-lang">Punjabi</div>
+        <div class="wish-text">ਜਨਮਦਿਨ ਮੁਬਾਰਕ ਅਖਿਲਾ! 🥳</div>
+      </div>
+
+      <div class="wish-card">
+        <div class="wish-lang">Japanese</div>
+        <div class="wish-text">お誕生日おめでとう、アキラ! 🌸</div>
+      </div>
+
+      <div class="wish-card">
+        <div class="wish-lang">French</div>
+        <div class="wish-text">Joyeux Anniversaire Akhila! 🥂</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Final Message -->
+  <div class="final-msg">
+    "May this year be the most beautiful chapter of your life ❤️"
+  </div>
+  <div class="final-sub">From someone who will always be rooting for you 🌟</div>
+
+</div>
+
+<script>
+
+/* ── STARS ── */
+const starsDiv = document.getElementById('stars');
+for(let i=0;i<200;i++){
+  const s = document.createElement('div');
+  s.classList.add('star');
+  const size = Math.random()*2+1;
+  s.style.cssText = `
+    width:${size}px; height:${size}px;
+    left:${Math.random()*100}vw;
+    top:${Math.random()*100}vh;
+    --d:${Math.random()*3+2}s;
+    animation-delay:${Math.random()*4}s;
+  `;
+  starsDiv.appendChild(s);
+}
+
+/* ── AUTO PLAY MUSIC & FIREWORKS ON LOAD ── */
+window.addEventListener('load', () => {
+  document.getElementById('bgMusic').play().catch(()=>{});
+  launchCelebration();
+});
+
+/* ── BLOW CANDLES ── */
+let candlesBlown = false;
+
+function blowCandles(){
+  if(candlesBlown) return;
+  candlesBlown = true;
+
+  /* remove flames */
+  document.querySelectorAll('.flame-mini').forEach(f => {
+    f.style.transition = '0.5s';
+    f.style.opacity = '0';
+    f.style.transform = 'scale(0)';
+  });
+
+  document.getElementById('blow-btn').textContent = '🌟 Wish Made! The magic begins...';
+  document.getElementById('blow-btn').disabled = true;
+
+  /* burst of fireworks */
+  for(let i=0;i<5;i++){
+    setTimeout(() => launchBurst(
+      Math.random()*window.innerWidth,
+      Math.random()*window.innerHeight*0.5
+    ), i*200);
+  }
+
+  /* launch hearts */
+  for(let i=0;i<20;i++){
+    setTimeout(launchHeart, i*150);
+  }
+}
+
+/* ── FIREWORKS ── */
+const fw = document.getElementById('fw-layer');
+const FW_COLORS = ['#ff4fd8','#ffd700','#c084fc','#34d399','#f9a8d4','#60a5fa','#fb923c','#ff9de2','#fff'];
+
+function launchBurst(x, y){
+  for(let i=0;i<30;i++){
+    const p = document.createElement('div');
+    p.className = 'fw-particle';
+    const angle = Math.random()*Math.PI*2;
+    const dist  = 60+Math.random()*160;
+    const dur   = 0.8+Math.random()*0.8;
+    const size  = 3+Math.random()*5;
+    p.style.cssText = `
+      left:${x}px; top:${y}px;
+      --s:${size}px;
+      --c:${FW_COLORS[Math.floor(Math.random()*FW_COLORS.length)]};
+      --dur:${dur}s;
+      --dx:${Math.cos(angle)*dist}px;
+      --dy:${Math.sin(angle)*dist}px;
+    `;
+    fw.appendChild(p);
+    setTimeout(() => p.remove(), dur*1000+100);
+  }
+}
+
+function launchHeart(){
+  const h = document.createElement('div');
+  h.className = 'float-heart';
+  const emojis = ['❤️','💖','💕','✨','⭐','🌸','💛','💜'];
+  const size = 1.2+Math.random()*1.5;
+  const dur  = 5+Math.random()*5;
+  h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+  h.style.cssText = `
+    left:${Math.random()*100}vw;
+    --fs:${size}rem;
+    --dur:${dur}s;
+  `;
+  fw.appendChild(h);
+  setTimeout(() => h.remove(), dur*1000);
+}
+
+function launchStars(){
+  const emojis = ['⭐','✨','💫','🌟'];
+  for(let i=0;i<8;i++){
+    const s = document.createElement('div');
+    s.className = 'fw-star';
+    s.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    s.style.cssText = `
+      left:${Math.random()*100}vw;
+      top:${Math.random()*60}vh;
+    `;
+    fw.appendChild(s);
+    setTimeout(() => s.remove(), 900);
+  }
+}
+
+let celebrationInterval;
+
+function launchCelebration(){
+  let count = 0;
+  celebrationInterval = setInterval(() => {
+    launchBurst(Math.random()*window.innerWidth, Math.random()*window.innerHeight*0.5);
+    count++;
+    /* Slow down after 30 bursts, keep occasional */
+    if(count > 30){
+      clearInterval(celebrationInterval);
+      /* Occasional bursts */
+      setInterval(() => {
+        launchBurst(Math.random()*window.innerWidth, Math.random()*window.innerHeight*0.5);
+        launchStars();
+      }, 3000);
+    }
+  }, 300);
+
+  /* Continuous hearts */
+  setInterval(launchHeart, 500);
+}
+
+/* ── VOICE WISH ── */
+let voicePlaying = false;
+
+function playVoice(){
+  if(voicePlaying) return;
+  voicePlaying = true;
+
+  const btn = document.getElementById('play-voice-btn');
+  btn.disabled = true;
+  btn.innerHTML = '🎙️ Playing...';
+
+  const voice = document.getElementById('voiceWish');
+  voice.play().catch(() => {
+    btn.innerHTML = '🎙️ Voice file not found yet';
+    btn.disabled = false;
+    voicePlaying = false;
+  });
+
+  voice.onended = () => {
+    btn.innerHTML = '✅ Played!';
+    /* big burst celebration */
+    for(let i=0;i<8;i++){
+      setTimeout(() => launchBurst(
+        Math.random()*window.innerWidth,
+        Math.random()*window.innerHeight*0.5
+      ), i*150);
+    }
+  };
+}
+
+</script>
+</body>
+</html>

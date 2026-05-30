@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Memories ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+body{
+  overflow:hidden;
+  font-family:'Poppins',sans-serif;
+  background:black;
+  color:white;
+}
+
+/* Starfield */
+.space{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:radial-gradient(circle at top,#1a0033,#000);
+  overflow:hidden;
+  z-index:-1;
+}
+
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  border-radius:50%;
+  animation:twinkle 3s infinite;
+}
+
+@keyframes twinkle{
+  0%,100%{ opacity:0.2; }
+  50%{ opacity:1; }
+}
+
+/* Planets */
+.planet{
+  position:absolute;
+  border-radius:50%;
+  opacity:0.3;
+  animation:floatPlanet 20s linear infinite;
+}
+
+.planet1{ width:120px; height:120px; background:#ff4fd8; top:10%; left:10%; }
+.planet2{ width:180px; height:180px; background:#4fd8ff; bottom:10%; right:10%; }
+
+@keyframes floatPlanet{
+  0%{ transform:translateY(0px); }
+  50%{ transform:translateY(-20px); }
+  100%{ transform:translateY(0px); }
+}
+
+/* Intro Screen */
+.intro-screen{
+  width:100%;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  padding:20px;
+}
+
+.intro-title{
+  font-size:4rem;
+  font-family:'Dancing Script',cursive;
+  color:#ff9de2;
+  text-shadow:0 0 25px #ff4fd8;
+  animation: fadeIn 2s ease;
+}
+
+.intro-text{
+  margin-top:25px;
+  max-width:700px;
+  line-height:2;
+  font-size:1.2rem;
+  color:#ffe9ff;
+  animation: fadeIn 3s ease;
+}
+
+button{
+  margin-top:40px;
+  padding:16px 40px;
+  border:none;
+  border-radius:50px;
+  background:#ff4fd8;
+  color:white;
+  font-size:1rem;
+  cursor:pointer;
+  box-shadow:0 0 25px #ff4fd8;
+  transition:0.3s;
+}
+
+button:hover{ transform:scale(1.05); }
+
+/* Slideshow */
+.slideshow{
+  width:100%;
+  height:100vh;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  flex-direction:column;
+}
+
+.slide{
+  position:absolute;
+  opacity:0;
+  transition:opacity 2s, transform 2s;
+  text-align:center;
+  transform:scale(0.97);
+}
+
+.slide.active{
+  opacity:1;
+  transform:scale(1.02);
+}
+
+.slide img{
+  width:320px;
+  height:450px;
+  object-fit:cover;
+  border-radius:25px;
+  border:4px solid rgba(255,255,255,0.2);
+  box-shadow:
+    0 0 40px rgba(255,255,255,0.3),
+    0 0 80px rgba(255,0,255,0.2);
+}
+
+.caption{
+  margin-top:25px;
+  font-size:1.1rem;
+  max-width:600px;
+  line-height:2;
+  color:#ffe9ff;
+  padding:0 20px;
+  font-style:italic;
+}
+
+/* Progress dots */
+.progress-dots{
+  position:fixed;
+  bottom:30px;
+  left:50%;
+  transform:translateX(-50%);
+  display:none;
+  gap:8px;
+  z-index:100;
+}
+
+.dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.3);
+  transition:background 0.4s, transform 0.4s;
+}
+
+.dot.active{
+  background:#ff4fd8;
+  transform:scale(1.4);
+}
+
+/* Next chapter overlay */
+.next-chapter{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:200;
+  opacity:0;
+  pointer-events:none;
+  transition:all 2s ease;
+}
+
+.next-chapter.show{
+  background:rgba(0,0,0,0.85);
+  opacity:1;
+  pointer-events:all;
+}
+
+.next-chapter h2{
+  font-family:'Dancing Script',cursive;
+  font-size:2.5rem;
+  color:#ff9de2;
+  text-shadow:0 0 20px #ff4fd8;
+  margin-bottom:20px;
+  animation:fadeIn 1s ease;
+}
+
+.next-chapter p{
+  color:#ffe9ff;
+  font-size:1.1rem;
+  margin-bottom:30px;
+  text-align:center;
+  max-width:400px;
+  line-height:1.8;
+}
+
+@keyframes fadeIn{
+  from{ opacity:0; transform:translateY(20px); }
+  to{ opacity:1; transform:translateY(0); }
+}
+
+@media(max-width:768px){
+  .intro-title{ font-size:3rem; }
+  .intro-text{ font-size:1rem; }
+  .slide img{ width:260px; height:370px; }
+  .caption{ font-size:1rem; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="../music/chapter2.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Starfield -->
+<div class="space" id="space">
+  <div class="planet planet1"></div>
+  <div class="planet planet2"></div>
+</div>
+
+<!-- Intro Screen -->
+<div class="intro-screen" id="introScreen">
+  <div class="intro-title">Our Memories ❤️</div>
+  <div class="intro-text">
+    From Cisco journeys… to beautiful moments,<br>
+    laughs, fights, late night talks,<br>
+    and memories that stayed forever ✨
+  </div>
+  <button id="beginJourney">BEGIN THE JOURNEY ✨</button>
+</div>
+
+<!-- Slideshow -->
+<div class="slideshow" id="slideshow">
+
+  <div class="slide active">
+    <img src="../photos/photo1.jpg" alt="Memory 1">
+    <div class="caption">Some places become special because of the people beside us… and Wonderla became unforgettable because of you ❤️</div>
+  </div>
+
+  <div class="slide">
+    <img src="../photos/photo2.jpg" alt="Memory 2">
+    <div class="caption">That night was full of lights, laughter, cake… and the happiest version of your smile 🌙❤️</div>
+  </div>
+
+  <div class="slide">
+    <img src="../photos/photo3.jpg" alt="Memory 3">
+    <div class="caption">Even your anger became a memory I never wanted to forget… because every emotion of yours mattered to me ❤️</div>
+  </div>
+
+  <div class="slide">
+    <img src="../photos/photo4.jpg" alt="Memory 4">
+    <div class="caption">Among all the people, all the noise, all the moments… my eyes still searched for you first ✨</div>
+  </div>
+
+  <div class="slide">
+    <img src="../photos/photo5.jpg" alt="Memory 5">
+    <div class="caption">Some friendships flow beautifully… just like the river beside us that day 💙</div>
+  </div>
+
+  <div class="slide">
+    <img src="../photos/photo6.jpg" alt="Memory 6">
+    <div class="caption">My birthday became more beautiful, simply because you were part of it ❤️</div>
+  </div>
+
+  <div class="slide">
+    <img src="../photos/photo7.jpg" alt="Memory 7">
+    <div class="caption">Two cycles… endless conversations… and one memory my heart still rides through 🚲❤️</div>
+  </div>
+
+  <div class="slide">
+    <img src="../photos/photo8.jpg" alt="Memory 8">
+    <div class="caption">That carefree smile of yours… could heal even the worst days of my life ✨</div>
+  </div>
+
+  <div class="slide">
+    <img src="../photos/photo9.jpg" alt="Memory 9">
+    <div class="caption">Some moments were loud with water and laughter… but silently became permanent memories ❤️</div>
+  </div>
+
+  <div class="slide">
+    <img src="../photos/photo10.jpg" alt="Memory 10">
+    <div class="caption">You didn't just celebrate my birthday… you made me feel genuinely cared for ❤️</div>
+  </div>
+
+</div>
+
+<!-- Progress Dots -->
+<div class="progress-dots" id="progressDots"></div>
+
+<!-- Next Chapter Overlay -->
+<div class="next-chapter" id="nextChapter">
+  <h2>Chapter 3 awaits… 🧩</h2>
+  <p>The memories were just the beginning.<br>Now it's time for something special…</p>
+  <button onclick="goToChapter3()">Continue the Journey →</button>
+</div>
+
+<script>
+
+/* Starfield */
+const space = document.getElementById("space");
+for(let i=0;i<200;i++){
+  const star = document.createElement("div");
+  star.classList.add("star");
+  star.style.left = Math.random()*100+"vw";
+  star.style.top  = Math.random()*100+"vh";
+  star.style.animationDuration = Math.random()*3+2+"s";
+  star.style.animationDelay = Math.random()*3+"s";
+  space.appendChild(star);
+}
+
+const beginBtn    = document.getElementById("beginJourney");
+const introScreen = document.getElementById("introScreen");
+const slideshow   = document.getElementById("slideshow");
+const bgMusic     = document.getElementById("bgMusic");
+const dotsContainer = document.getElementById("progressDots");
+const slides      = document.querySelectorAll(".slide");
+let current       = 0;
+let slideTimer    = null;
+
+/* Build progress dots */
+slides.forEach((_,i) => {
+  const dot = document.createElement("div");
+  dot.classList.add("dot");
+  if(i===0) dot.classList.add("active");
+  dotsContainer.appendChild(dot);
+});
+
+function updateDots(idx){
+  document.querySelectorAll(".dot").forEach((d,i) => {
+    d.classList.toggle("active", i===idx);
+  });
+}
+
+beginBtn.addEventListener("click", () => {
+  bgMusic.play().catch(()=>{});
+  introScreen.style.display = "none";
+  slideshow.style.display   = "flex";
+  dotsContainer.style.display = "flex";
+  startSlideshow();
+});
+
+function startSlideshow(){
+  slideTimer = setInterval(() => {
+    slides[current].classList.remove("active");
+    current = (current+1) % slides.length;
+    slides[current].classList.add("active");
+    updateDots(current);
+
+    /* After last slide, show next chapter button */
+    if(current === slides.length - 1){
+      clearInterval(slideTimer);
+      setTimeout(showNextChapter, 7000);
+    }
+  }, 6000);
+}
+
+function showNextChapter(){
+  document.getElementById("nextChapter").classList.add("show");
+}
+
+function goToChapter3(){
+  window.location.href = "chapter3.html";
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akhila's Birthday Journey ❤️</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Background Music (Chapter 1) -->
+  <audio id="bgMusic" loop>
+    <source src="music/chapter1.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Voice Messages -->
+  <audio id="correctVoice">
+    <source src="voice/correct.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="wrongVoice">
+    <source src="voice/wrong.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Floating Hearts -->
+  <div class="hearts"></div>
+
+  <!-- Main Container -->
+  <div class="container">
+
+    <h1 class="title">Hey Akhila ❤️</h1>
+
+    <p class="message">
+      today is not just a birthday… <br>
+      it's a journey made only for you ❤️
+    </p>
+
+    <button id="startBtn">BEGIN ✨</button>
+
+    <!-- Password Box -->
+    <div class="password-box hidden" id="passwordBox">
+      <h2>Only special people know the secret word 😌</h2>
+      <p class="clue">A word from our daily conversations, fights and fun 👀</p>
+      <input type="password" id="passwordInput" placeholder="Enter Secret Word">
+      <button id="submitBtn">Unlock ❤️</button>
+      <p id="errorMessage"></p>
+    </div>
+
+    <!-- Success Message -->
+    <div class="success hidden" id="successMessage">
+      Access Granted 💖
+    </div>
+
+  </div>
+
+  <script>
+    const startBtn      = document.getElementById("startBtn");
+    const passwordBox   = document.getElementById("passwordBox");
+    const submitBtn     = document.getElementById("submitBtn");
+    const passwordInput = document.getElementById("passwordInput");
+    const errorMessage  = document.getElementById("errorMessage");
+    const successMessage= document.getElementById("successMessage");
+    const correctVoice  = document.getElementById("correctVoice");
+    const wrongVoice    = document.getElementById("wrongVoice");
+    const bgMusic       = document.getElementById("bgMusic");
+
+    /* Show Password Box on Start */
+    startBtn.addEventListener("click", () => {
+      bgMusic.play().catch(()=>{});
+      passwordBox.classList.remove("hidden");
+      startBtn.style.display = "none";
+    });
+
+    /* Allowed Passwords (case-insensitive) */
+    const allowedPasswords = ["pandhi","buffalo","buffelo","idiot"];
+
+    /* Check Password */
+    submitBtn.addEventListener("click", checkPassword);
+    passwordInput.addEventListener("keydown", e => { if(e.key === "Enter") checkPassword(); });
+
+    function checkPassword(){
+      const userInput = passwordInput.value.trim().toLowerCase();
+
+      if(allowedPasswords.includes(userInput)){
+        errorMessage.innerText = "";
+        successMessage.classList.remove("hidden");
+        correctVoice.currentTime = 0;
+        correctVoice.play().catch(()=>{});
+
+        /* Redirect to Chapter 2 after voice plays */
+        setTimeout(() => {
+          window.location.href = "pages/chapter2.html";
+        }, 4000);
+
+      } else {
+        errorMessage.innerText = "Hmm... not correct Akhila 👀";
+        wrongVoice.currentTime = 0;
+        wrongVoice.play().catch(()=>{});
+
+        /* Shake Effect */
+        document.body.classList.add("shake");
+        setTimeout(() => document.body.classList.remove("shake"), 500);
+      }
+    }
+
+    /* Floating Hearts */
+    const heartsContainer = document.querySelector(".hearts");
+    function createHeart(){
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = ["❤","💕","💖","✨"][Math.floor(Math.random()*4)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 15 + "px";
+      heart.style.animationDuration = Math.random() * 5 + 5 + "s";
+      heartsContainer.appendChild(heart);
+      setTimeout(() => heart.remove(), 10000);
+    }
+    setInterval(createHeart, 300);
+  </script>
+</body>
+</html>

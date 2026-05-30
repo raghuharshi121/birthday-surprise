@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 4 — A Letter For You 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+<style>
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+body{
+  min-height:100vh;
+  background:#0a0510;
+  font-family:'Poppins',sans-serif;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* ── BACKGROUND PHOTOS ── */
+#bg-photos{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+  overflow:hidden;
+}
+
+.bg-photo{
+  position:absolute;
+  width:80px;
+  height:80px;
+  border-radius:6px;
+  border:2px solid rgba(255,150,220,0.2);
+  overflow:hidden;
+  opacity:0.12;
+  animation:photo-float 6s ease-in-out infinite alternate;
+  box-shadow:0 0 12px rgba(255,79,216,0.15);
+  background:rgba(255,150,220,0.05);
+}
+
+.bg-photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:blur(0.5px) saturate(0.8);
+}
+
+@keyframes photo-float{
+  0%{ transform:translateY(0) rotate(var(--r,0deg)); opacity:0.10; }
+  100%{ transform:translateY(-10px) rotate(var(--r,0deg)); opacity:0.18; }
+}
+
+/* ── PARTICLES ── */
+#particles{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  overflow:hidden;
+}
+
+.particle{
+  position:absolute;
+  border-radius:50%;
+  animation:rise linear infinite;
+  opacity:0;
+}
+
+@keyframes rise{
+  0%{ transform:translateY(100vh) scale(0); opacity:0; }
+  10%{ opacity:1; }
+  90%{ opacity:0.6; }
+  100%{ transform:translateY(-100px) scale(1.5); opacity:0; }
+}
+
+/* ── INTRO ── */
+#intro-screen{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(135deg,#12001f,#1a0033,#0a0010);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:100;
+  transition:opacity 1.5s ease;
+}
+
+#intro-screen.fade-out{
+  opacity:0;
+  pointer-events:none;
+}
+
+.intro-icon{
+  font-size:4rem;
+  margin-bottom:25px;
+  animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{ transform:translateY(0); }
+  50%{ transform:translateY(-15px); }
+}
+
+.intro-title{
+  font-family:'Dancing Script',cursive;
+  font-size:3rem;
+  color:#ff9de2;
+  text-shadow:0 0 30px #ff4fd8;
+  text-align:center;
+  margin-bottom:20px;
+}
+
+.intro-subtitle{
+  color:#ffe9ff;
+  font-size:1.1rem;
+  text-align:center;
+  max-width:500px;
+  line-height:1.8;
+  margin-bottom:40px;
+  opacity:0.85;
+}
+
+.btn-open{
+  padding:16px 45px;
+  border:none;
+  border-radius:50px;
+  background:linear-gradient(135deg,#ff4fd8,#c71ba7);
+  color:#fff;
+  font-size:1.1rem;
+  font-family:'Poppins',sans-serif;
+  cursor:pointer;
+  box-shadow:0 0 30px #ff4fd8aa;
+  transition:0.3s;
+  letter-spacing:1px;
+}
+
+.btn-open:hover{ transform:scale(1.06); box-shadow:0 0 45px #ff4fd8; }
+
+/* ── LETTER PAGE ── */
+#letter-page{
+  display:none;
+  min-height:100vh;
+  padding:60px 20px 100px;
+  position:relative;
+  z-index:10;
+}
+
+.letter-container{
+  max-width:720px;
+  margin:0 auto;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,150,220,0.15);
+  border-radius:20px;
+  padding:50px 50px;
+  box-shadow:
+    0 0 60px rgba(255,79,216,0.1),
+    inset 0 0 80px rgba(0,0,0,0.3);
+  backdrop-filter:blur(8px);
+  position:relative;
+}
+
+/* paper lines */
+.letter-container::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:repeating-linear-gradient(
+    transparent,
+    transparent 39px,
+    rgba(255,150,220,0.06) 40px
+  );
+  border-radius:20px;
+  pointer-events:none;
+}
+
+.letter-date{
+  font-family:'Dancing Script',cursive;
+  font-size:1.2rem;
+  color:#ff9de2;
+  margin-bottom:30px;
+  opacity:0.8;
+}
+
+.letter-salutation{
+  font-family:'Dancing Script',cursive;
+  font-size:2rem;
+  color:#ffd4f5;
+  margin-bottom:30px;
+  text-shadow:0 0 20px #ff4fd8aa;
+}
+
+.letter-body{
+  font-size:1.05rem;
+  line-height:2;
+  color:#ffe9ff;
+}
+
+.letter-body p{
+  margin-bottom:25px;
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity 0.8s ease, transform 0.8s ease;
+}
+
+.letter-body p.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.letter-body .highlight{
+  color:#ff9de2;
+  font-style:italic;
+}
+
+.letter-close{
+  font-family:'Dancing Script',cursive;
+  font-size:1.8rem;
+  color:#ff9de2;
+  text-align:right;
+  margin-top:40px;
+  text-shadow:0 0 15px #ff4fd8aa;
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity 0.8s ease, transform 0.8s ease;
+}
+
+.letter-close.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ── NEXT CHAPTER BTN ── */
+.next-btn-wrapper{
+  text-align:center;
+  margin-top:60px;
+  opacity:0;
+  transform:translateY(30px);
+  transition:all 1s ease;
+}
+
+.next-btn-wrapper.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.next-chapter-btn{
+  padding:18px 50px;
+  border:none;
+  border-radius:50px;
+  background:linear-gradient(135deg,#ff4fd8,#c71ba7);
+  color:white;
+  font-size:1.1rem;
+  font-family:'Poppins',sans-serif;
+  cursor:pointer;
+  box-shadow:0 0 35px #ff4fd8aa;
+  transition:0.3s;
+  letter-spacing:1px;
+}
+
+.next-chapter-btn:hover{ transform:scale(1.05); box-shadow:0 0 55px #ff4fd8; }
+
+/* ── CANDLE ── */
+.candle-row{
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  margin-bottom:40px;
+}
+
+.candle{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:0;
+}
+
+.candle-flame{
+  width:12px;
+  height:20px;
+  background:radial-gradient(ellipse,#fff8d0,#ffcc00,#ff6600);
+  border-radius:50% 50% 30% 30%;
+  animation:flicker 0.8s ease-in-out infinite alternate;
+  margin-bottom:2px;
+}
+
+@keyframes flicker{
+  0%{ transform:scale(1,1) rotate(-3deg); opacity:0.9; }
+  50%{ transform:scale(1.05,1.1) rotate(3deg); opacity:1; }
+  100%{ transform:scale(0.95,0.95) rotate(-2deg); opacity:0.85; }
+}
+
+.candle-body{
+  width:14px;
+  height:40px;
+  background:linear-gradient(180deg,#f5e6d8,#e8d5c0);
+  border-radius:3px;
+}
+
+.candle-glow{
+  position:absolute;
+  width:60px;
+  height:60px;
+  background:radial-gradient(circle,rgba(255,200,0,0.3),transparent);
+  border-radius:50%;
+  transform:translate(-24px,-30px);
+  animation:glow-pulse 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes glow-pulse{
+  0%{ opacity:0.4; transform:translate(-24px,-30px) scale(0.9); }
+  100%{ opacity:0.8; transform:translate(-24px,-30px) scale(1.1); }
+}
+
+@media(max-width:768px){
+  .letter-container{ padding:30px 20px; }
+  .intro-title{ font-size:2.2rem; }
+  .letter-body{ font-size:0.95rem; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="../music/chapter4.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Background Photos -->
+<div id="bg-photos">
+  <div class="bg-photo" style="top:5%;left:2%;transform:rotate(-8deg);animation-delay:0s;"><img src="../photos/photo1.jpg" alt=""></div>
+  <div class="bg-photo" style="top:12%;right:3%;transform:rotate(6deg);animation-delay:1s;"><img src="../photos/photo2.jpg" alt=""></div>
+  <div class="bg-photo" style="top:35%;left:1%;transform:rotate(-5deg);animation-delay:2s;"><img src="../photos/photo3.jpg" alt=""></div>
+  <div class="bg-photo" style="top:55%;right:2%;transform:rotate(9deg);animation-delay:0.5s;"><img src="../photos/photo4.jpg" alt=""></div>
+  <div class="bg-photo" style="top:75%;left:3%;transform:rotate(4deg);animation-delay:1.5s;"><img src="../photos/photo5.jpg" alt=""></div>
+  <div class="bg-photo" style="top:80%;right:1%;transform:rotate(-7deg);animation-delay:2.5s;"><img src="../photos/photo6.jpg" alt=""></div>
+  <div class="bg-photo" style="top:25%;left:4%;transform:rotate(3deg);animation-delay:3s;"><img src="../photos/photo8.jpg" alt=""></div>
+  <div class="bg-photo" style="top:45%;right:3%;transform:rotate(-4deg);animation-delay:0.8s;"><img src="../photos/photo7.jpg" alt=""></div>
+</div>
+
+<!-- Particles -->
+<div id="particles"></div>
+
+<!-- Intro Screen -->
+<div id="intro-screen">
+  <div class="intro-icon">💌</div>
+  <div class="intro-title">A Letter For You</div>
+  <div class="intro-subtitle">
+    Words I never said out loud…<br>
+    everything that lives in my heart ❤️
+  </div>
+  <button class="btn-open" onclick="openLetter()">Open The Letter ✉️</button>
+</div>
+
+<!-- Letter Page -->
+<div id="letter-page">
+
+  <div class="letter-container">
+
+    <!-- Candles -->
+    <div class="candle-row">
+      <div class="candle" style="position:relative;">
+        <div class="candle-glow"></div>
+        <div class="candle-flame"></div>
+        <div class="candle-body"></div>
+      </div>
+      <div class="candle" style="position:relative;">
+        <div class="candle-glow"></div>
+        <div class="candle-flame"></div>
+        <div class="candle-body"></div>
+      </div>
+      <div class="candle" style="position:relative;">
+        <div class="candle-glow"></div>
+        <div class="candle-flame"></div>
+        <div class="candle-body"></div>
+      </div>
+    </div>
+
+    <div class="letter-date" id="letter-date"></div>
+
+    <div class="letter-salutation">Dear Akhila, ❤️</div>
+
+    <div class="letter-body">
+
+      <p>Happy Birthday to the most beautiful chaos in my life. 🎉<br>
+      Sometimes I sit quietly and think about the day we first met, and honestly… I never imagined one person could become this important to me.</p>
+
+      <p>From our random conversations to all the beautiful days we spent together in Cisco, <span class="highlight">every single memory still feels special.</span> The laughs, the teasing, the walks, the beautiful places we explored together — all those moments became some of my favorite memories forever.</p>
+
+      <p>Even after all our silly fights, mood swings, and the times I irritated you like a professional idiot 😌 — you still stayed beside me. And honestly… <span class="highlight">that means more to me than I can ever explain.</span></p>
+
+      <p>I know I gave you pain sometimes, knowingly or unknowingly, and I truly regret those moments. But I want you to know something from my heart — I have realized my mistakes, and <span class="highlight">I promise I will never repeat them again.</span></p>
+
+      <p>Because your smile matters to me more than my ego ever will. You are one of the purest, strongest, cutest, and most annoyingly lovable people I've ever met ❤️</p>
+
+      <p>I really love you as a person, Akhila. <span class="highlight">Your presence brings comfort, happiness, peace, and a kind of madness I never want to lose.</span> I truly hope this friendship stays forever — through every success, every breakdown, every laugh, and every stupid joke we continue making together.</p>
+
+      <p>And between us… you still owe me many more memories, many more trips, and honestly — <span class="highlight">a lifetime subscription of your smile 😏❤️</span></p>
+
+      <p>Once again… Happy Birthday Buffalo ❤️</p>
+
+    </div>
+
+    <div class="letter-close" id="letter-close">
+      — Someone who will always care for you ❤️
+    </div>
+
+    <div class="next-btn-wrapper" id="next-btn-wrapper">
+      <button class="next-chapter-btn" onclick="goToChapter5()">
+        The Grand Finale → 🎉
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+
+/* Particles */
+const pContainer = document.getElementById('particles');
+const colors = ['#ff4fd8','#c71ba7','#ffd4f5','#ff9de2','#ffffff'];
+
+for(let i=0;i<60;i++){
+  const p = document.createElement('div');
+  p.classList.add('particle');
+  const size = Math.random()*6+2;
+  p.style.cssText = `
+    width:${size}px;
+    height:${size}px;
+    background:${colors[Math.floor(Math.random()*colors.length)]};
+    left:${Math.random()*100}vw;
+    animation-duration:${Math.random()*12+8}s;
+    animation-delay:${Math.random()*10}s;
+  `;
+  pContainer.appendChild(p);
+}
+
+/* Set date */
+document.getElementById('letter-date').textContent = new Date().toLocaleDateString('en-IN',{
+  day:'numeric', month:'long', year:'numeric'
+});
+
+function openLetter(){
+  document.getElementById('bgMusic').play().catch(()=>{});
+  const intro = document.getElementById('intro-screen');
+  intro.classList.add('fade-out');
+  setTimeout(() => {
+    intro.style.display = 'none';
+    document.getElementById('letter-page').style.display = 'block';
+    revealParagraphs();
+  }, 1500);
+}
+
+function revealParagraphs(){
+  const paras = document.querySelectorAll('.letter-body p');
+  paras.forEach((p, i) => {
+    setTimeout(() => {
+      p.classList.add('visible');
+    }, i * 900);
+  });
+
+  const total = paras.length * 900 + 600;
+
+  setTimeout(() => {
+    document.getElementById('letter-close').classList.add('visible');
+  }, total);
+
+  setTimeout(() => {
+    document.getElementById('next-btn-wrapper').classList.add('visible');
+  }, total + 1200);
+}
+
+function goToChapter5(){
+  window.location.href = 'chapter5.html';
+}
+
+</script>
+</body>
+</html>
